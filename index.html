@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Tab</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "SF Pro Text", -apple-system, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        /* Light theme (default) */
+        body {
+            background-color: white;
+            color: black;
+        }
+
+        /* Dark theme */
+        @media (prefers-color-scheme: dark) {
+            body {
+                background-color: black;
+                color: white;
+            }
+        }
+
+        .container {
+            max-width: 90%;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .message {
+            font-size: clamp(2rem, 5vw, 4rem);
+            font-weight: 300;
+            line-height: 1.4;
+            animation: fadeIn 1s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive font sizing */
+        @media (max-width: 768px) {
+            .message {
+                font-size: clamp(1.5rem, 6vw, 3rem);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 id="message" class="message"></h1>
+    </div>
+    <script>
+        // Pool of self-discipline and mindfulness messages
+        const messages = [
+            "Did you do morning exercise today?",
+            "Do you really want to visit this website?",
+            "How about a 5min meditation instead?",
+            "Is this the most important thing right now?",
+            "What is your top priority today?",
+            "Time for a quick walk outside?",
+            "Have you taken a deep breath today?",
+            "What's one small thing you can accomplish now?",
+            "Is scrolling making you happier?",
+            "What are you avoiding right now?"
+        ];
+
+        // Function to get a random message
+        function getRandomMessage() {
+            const randomIndex = Math.floor(Math.random() * messages.length);
+            return messages[randomIndex];
+        }
+
+        // Display random message on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            const messageElement = document.getElementById('message');
+            messageElement.textContent = getRandomMessage();
+        });
+
+        // Register service worker for offline functionality (only when not on localhost)
+        if ('serviceWorker' in navigator && !location.hostname.match(/^(localhost|127\.0\.0\.1|::1)$/)) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js')
+                    .then(registration => {
+                        console.log('Service Worker registered successfully:', registration.scope);
+                    })
+                    .catch(error => {
+                        console.log('Service Worker registration failed:', error);
+                    });
+            });
+        }
+    </script>
+</body>
+</html>
